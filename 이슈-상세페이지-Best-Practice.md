@@ -36,4 +36,5 @@ useFetchIssue를 통해 받아온 issue를 그려줍니다.
 
 ## BodyContainer 
 마크다운 문법을 적용한 body를 구현하기 위해 react-markdown 라이브러리를 사용했습니다.
+또한 link, table, checklist 등의 형식을 표현하기 위해 속성으로 remark-gfm 를 추가하였습니다.
 <a href="https://www.npmjs.com/package/react-markdown">react-markdown</a>
