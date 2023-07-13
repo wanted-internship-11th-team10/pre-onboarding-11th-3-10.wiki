@@ -19,9 +19,7 @@ export const client = axios.create({
 
 ## API 종류
 ### 이슈 목록 조회 API
-- `customHook`에서 네가지의 state를 관리합니다.
-<img width="607" alt="스크린샷 2023-07-13 오후 6 00 27" src="https://github.com/wanted-internship-11th-team10/pre-onboarding-11th-3-10/assets/69412482/f1f0e5fb-f5f5-452a-b45a-0f4dcaa00f79">
-
+- `customHook`에서 네가지의 state를 관리합니다. <img width="607" alt="스크린샷 2023-07-13 오후 6 00 27" src="https://github.com/wanted-internship-11th-team10/pre-onboarding-11th-3-10/assets/69412482/f1f0e5fb-f5f5-452a-b45a-0f4dcaa00f79">
 - 인피니티옵저버를 통해 fetchNextPage 함수가 실행되면 page++하게 됩니다.
 - useEffect 의존성 배열의 page 값이 변경됨에 따라 API 함수가 실행되고 page + 1을 인자로 주입하게 됩니다.
 
