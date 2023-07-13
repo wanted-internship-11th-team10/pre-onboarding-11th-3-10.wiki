@@ -1,6 +1,6 @@
 ## 이슈 상세페이지
 
-```
+``` js
 export function Issue() {
   const issue = useFetchIssue();
 
