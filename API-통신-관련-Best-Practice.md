@@ -1,5 +1,15 @@
-# 공통
-- axios custom을 위한 `customAxios` 제작
+
+# `customAxios` 제작
+```js
+export const client = axios.create({
+  baseURL: BASE_URL,
+  headers: {
+    Accept: 'application/vnd.github+json',
+    Authorization: `Bearer ${GITHUB_TOKEN}`,
+    'X-GitHub-Api-Version': '2022-11-28',
+  },
+});
+```
 - `EndPoints`로 `API response DTO type` 설정(`octokit/type`)
 - 로직 재활용을 위한 `customHook` 분리
 
