@@ -10,14 +10,14 @@
 
 Issue들을 전역적으로 관리하기 위해 IssueContext를 사용했으며 역할에 따라 파일을 분리했습니다.
 - IssueContext : Context API를 생성합니다.
-  ```
+  ``` js
     import { createContext } from 'react';
     import { InfiniteQuery } from '@/hook/useFetchIssues';
 
     export const IssueContext = createContext<InfiniteQuery | null>(null);
   ```
 - IssueProvider : Context를 사용할 범위를 정해주기 위한 Provider를 생성합니다.
-  ```
+  ``` js
     import { ReactNode } from 'react';
     import { useFetchIssues } from '@/hook'; 
     import { IssueContext } from './IssueContext';
@@ -29,7 +29,7 @@ Issue들을 전역적으로 관리하기 위해 IssueContext를 사용했으며 
     }
   ```
 - useIssueContext : Context의 value(useFetchIssue의 리턴값)를 쉽게 사용하기 위해 훅으로 만들어두었습니다.
-  ```
+  ``` js
     import { useContext } from 'react';
     import { IssueContext } from './IssueContext';
 
