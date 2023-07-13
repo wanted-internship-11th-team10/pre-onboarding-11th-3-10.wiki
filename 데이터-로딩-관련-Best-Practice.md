@@ -20,9 +20,10 @@
 - Promise가 Pending이면 fallback UI를 렌더링
 - Promise가 Resolve되면 Suspense는 Fallback UI를 보여주는 것을 멈추고 컴포넌트 렌더링
 
-위와 같이 로직을 처리하기 위해 `wrapPromise`로 비동기 요청을 한번 감싸서 반환했습니다.
+위와 같이 로직을 처리하기 위해 Promise를 throw할 수 있는 `wrapPromise`를 작성했습니다.
 
 ```ts
+// wrapPromise.ts
 export function wrapPromise<T>(promise: Promise<T>) {
   let status = 'pending';
   let result: T;
@@ -45,6 +46,20 @@ export function wrapPromise<T>(promise: Promise<T>) {
   };
 }
 
+// useFetchIssues.tsx
+export function useFetchIssue() {
+  const [issue, setIssue] = useState<IssueData | Promise<IssueData>>();
+  const { number } = useParams();
+
+  useEffect(() => {
+    if (!number) return;
+    if (cache.has(number)) return;
+
+    const promise = fetchIssue(number);
+    setIssue(wrapPromise(promise));
+  }, [number]);
+  // ...
+}
 ```
 
 비동기 요청 중에 에러가 throw되면 `routes`에 선언한 `errorElement`에서 처리할 수 있습니다.
