@@ -4,7 +4,7 @@
 react-query 같은 캐싱 라이브러리를 사용하지 않으므로, 메모리를 이용하여 자체적으로 캐싱을 구현하였습니다.
 
 ## Cache 구현 방식
-1) 먼저 Map 자료구조를 이용하여 캐시한 데이터를 저장하는 Map 객체를 상태로 선언하고, 상태 조작 메소드들을 정의한 LocalCache 클래스를 생성하였습니다.
+1) 먼저 Map 자료구조를 이용하여 데이터를 보관할 Map 객체를 상태로 선언하고, 상태 조작 메소드들을 정의한 LocalCache 클래스를 생성하였습니다.
 ```Typescript
 export class LocalCache<Key, Value> {
   private cache: Map<Key, Value>;
